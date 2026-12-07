@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lighthouse Keeper's Last Night — a point and click adventure</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="masthead">
+    <div class="brand">THE LIGHTHOUSE KEEPER'S LAST NIGHT</div>
+    <div class="tagline">A point and click adventure in three scenes.</div>
+  </header>
+
+  <section id="screen-title" class="screen">
+    <div class="title-art" aria-hidden="true">
+      <svg viewBox="0 0 1280 420" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0d1626"/><stop offset="1" stop-color="#1c3049"/>
+          </linearGradient>
+          <linearGradient id="tsea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#12303a"/><stop offset="1" stop-color="#081820"/>
+          </linearGradient>
+          <radialGradient id="tbeam" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1280" height="420" fill="url(#tsky)"/>
+        <circle cx="1120" cy="70" r="30" fill="#f4ead2"/>
+        <rect y="280" width="1280" height="140" fill="url(#tsea)"/>
+        <path d="M0 310 q100 -10 200 0 t200 0 t200 0 t200 0 t200 0 t200 0" stroke="#3d7a8a" stroke-width="3" fill="none" opacity="0.7"/>
+        <path d="M640 420 L660 170 L700 170 L720 420z" fill="#e8e2d4"/>
+        <rect x="655" y="220" width="50" height="26" fill="#a33327"/>
+        <rect x="650" y="140" width="60" height="32" fill="#2e2e33"/>
+        <rect x="658" y="148" width="44" height="18" fill="#ffd23f"/>
+        <ellipse cx="680" cy="158" rx="70" ry="70" fill="url(#tbeam)"/>
+        <path d="M680 158 L120 100 L60 150 L680 175z" fill="#ffe9a8" opacity="0.3"/>
+        <path d="M680 158 L1240 110 L1280 150 L680 175z" fill="#ffe9a8" opacity="0.22"/>
+        <path d="M0 420 L0 380 L300 360 L560 390 L1280 380 L1280 420z" fill="#131c26"/>
+        <path d="M180 340 l24 -32 l12 32 q-18 6 -36 0z" fill="#0a1424"/>
+        <circle cx="192" cy="316" r="2" fill="#ffd23f"/>
+      </svg>
+    </div>
+    <h1>The Lighthouse Keeper's<br>Last Night</h1>
+    <p id="opening" class="lede"></p>
+    <div class="rules">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Click what glows.</strong> Hotspots pulse when you hover them; the cursor tells you what answers back.</li>
+        <li><strong>Pick things up.</strong> Click an item to take it. Click an item in your inventory to hold it, then click a hotspot to use it there.</li>
+        <li><strong>Solve the chain.</strong> Oil the stuck drawer, unlock the door with the brass key, then oil the lamp's wick and light it — before the Gull finds the rocks.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> mouse or touch. Tab reaches every hotspot, Enter clicks it. Mara remembers everything you do — talk to her.</p>
+    </div>
+    <button id="btn-start" class="big-btn" type="button">Begin the night</button>
+  </section>
+
+  <section id="screen-play" class="screen" hidden>
+    <div id="scene-head">
+      <span id="scene-name">The keeper's cottage</span>
+      <button id="btn-mute" class="btn small" type="button" data-muted="0">Sound: on</button>
+    </div>
+    <div id="stage-wrap">
+      <div id="stage"></div>
+      <div id="hotspots"></div>
+    </div>
+    <p id="tooltip" class="tooltip"></p>
+    <div id="dialogue" hidden>
+      <span id="dialogue-speaker"></span>
+      <span id="dialogue-text"></span>
+    </div>
+    <div id="inventory" aria-label="Inventory"></div>
+    <p id="hint" class="hint"></p>
+  </section>
+
+  <section id="screen-win" class="screen" hidden>
+    <div id="win-stage"></div>
+    <h2>The light is back.</h2>
+    <p id="win-text" class="lede"></p>
+    <div id="win-board">
+      <div class="final-box"><span class="hud-label">CLICKS</span><span id="win-moves" class="final-value">0</span></div>
+      <div class="final-box"><span class="hud-label">PUZZLES</span><span id="win-puzzles" class="final-value">0</span></div>
+    </div>
+    <button id="btn-again" class="big-btn" type="button">Play again</button>
+  </section>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
